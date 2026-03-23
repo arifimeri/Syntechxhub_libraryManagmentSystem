@@ -81,12 +81,13 @@ public class LibrarySystem {
             System.out.println("Enter number of pages: ");
             newBook.setNumberOfPages(scanner.nextInt());
 
+            scanner.nextLine();
+
             System.out.println("Enter language of book: ");
             newBook.setLanguage(scanner.nextLine());
 
             System.out.println("Enter rating of book: ");
             newBook.setRating(scanner.nextDouble());
-
 
             System.out.println("Is available (true/false): ");
             newBook.setAvailable(scanner.nextBoolean());

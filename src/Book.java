@@ -1,4 +1,5 @@
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Book {
     private Integer id;
@@ -17,7 +18,7 @@ public class Book {
     private LocalDateTime addedDate;
 
     public Book() {
-        this.addedDate = LocalDateTime.now(); // Automatically sets the date when a new book is created
+        this.addedDate = LocalDateTime.now();
     }
 
     public Book(Integer id, String title, String author, String isbn, String publisher,
@@ -154,7 +155,13 @@ public class Book {
 
     @Override
     public String toString() {
-        return String.format("ID: %d | Title: '%s' | Author: %s | ISBN: %s | Genre: %s | Qty: %d | Price: $%.2f | Available: %b",
-                id, title, author, isbn, genre, quantity, price, isAvailable);
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        String formattedDate = (addedDate != null) ? addedDate.format(formatter) : "N/A";
+
+        return String.format(  "ID: %d | Title: '%s' | Author: %s | ISBN: %s | Publisher: %s | Year: %d | Pages: %d" +
+                        " | Language: %s | Genre: %s | Rating: %.1f | Quantity: %d | Price: $%.2f | Available: %b | Added Date: %s",
+                id, title, author, isbn, publisher, publicationYear, numberOfPages, language, genre, rating, quantity, price, isAvailable, formattedDate);
     }
+
 }
