@@ -12,17 +12,18 @@ public class Book {
     private String language;
     private Integer quantity;
     private Double rating;
-    private boolean isAvailable;
+    private Boolean isAvailable;
     private Double price;
     private LocalDateTime addedDate;
 
-    public Book(){
+    public Book() {
+        this.addedDate = LocalDateTime.now(); // Automatically sets the date when a new book is created
     }
 
     public Book(Integer id, String title, String author, String isbn, String publisher,
                 Integer publicationYear, Genre genre, Integer numberOfPages, String language,
                 Integer quantity, Double rating, boolean isAvailable, Double price,
-                LocalDateTime addedDate) {
+                String addedDate) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -36,7 +37,7 @@ public class Book {
         this.rating = rating;
         this.isAvailable = isAvailable;
         this.price = price;
-        this.addedDate = addedDate;
+        this.addedDate = LocalDateTime.now();
     }
 
     public Integer getId() {
@@ -153,21 +154,7 @@ public class Book {
 
     @Override
     public String toString() {
-        return "Book{" +
-                "id=" + id +
-                ", title='" + title + '\'' +
-                ", author='" + author + '\'' +
-                ", isbn='" + isbn + '\'' +
-                ", publisher='" + publisher + '\'' +
-                ", publicationYear=" + publicationYear +
-                ", genre=" + genre +
-                ", numberOfPages=" + numberOfPages +
-                ", language='" + language + '\'' +
-                ", quantity=" + quantity +
-                ", rating=" + rating +
-                ", isAvailable=" + isAvailable +
-                ", price=" + price +
-                ", addedDate=" + addedDate +
-                '}';
+        return String.format("ID: %d | Title: '%s' | Author: %s | ISBN: %s | Genre: %s | Qty: %d | Price: $%.2f | Available: %b",
+                id, title, author, isbn, genre, quantity, price, isAvailable);
     }
 }
